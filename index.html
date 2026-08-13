@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL Auction</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #050509;
+    color: white;
+    min-height: 100vh;
+}
+
+/* LANDING PAGE */
+.landing {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.75)),
+        url("login-page.jpeg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 70px;
+}
+
+.title {
+    font-size: 55px;
+    letter-spacing: 8px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px #ff9d00;
+}
+
+.sign-btn,
+.main-btn {
+    border: none;
+    background: linear-gradient(135deg,#ffb21c,#ff7900);
+    color: #111;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 17px 65px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.sign-btn:hover,
+.main-btn:hover {
+    transform: scale(1.05);
+}
+
+/* LOGIN */
+.login-page {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    background: #06060b;
+}
+
+.login-box {
+    width: 90%;
+    max-width: 430px;
+    padding: 40px;
+    background: #111119;
+    border: 1px solid #292938;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(255,160,0,.12);
+}
+
+.logo {
+    text-align: center;
+    color: #ffad18;
+    font-size: 30px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    margin: 10px 0;
+    background: #08080e;
+    color: white;
+    border: 1px solid #343442;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.error {
+    color: #ff4b4b;
+    text-align: center;
+    margin: 12px 0;
+    display: none;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: none;
+    min-height: 100vh;
+    padding: 30px;
+    background: #06060b;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #252531;
+    padding-bottom: 20px;
+}
+
+.brand {
+    color: #ffae19;
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.logout {
+    background: transparent;
+    color: #aaa;
+    border: 1px solid #292936;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.welcome {
+    margin-top: 50px;
+}
+
+.welcome small {
+    color: #ffae19;
+    letter-spacing: 4px;
+}
+
+.welcome h1 {
+    font-size: 42px;
+    margin-top: 10px;
+}
+
+.team {
+    color: #ffae19;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    margin: 35px 0 60px;
+}
+
+.stat {
+    background: #17130d;
+    border: 1px solid #302516;
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 18px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 30px;
+    color: #ffae19;
+    margin-bottom: 10px;
+}
+
+.stat span {
+    color: #999;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    color: #ffae19;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.select-title {
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.arena-card {
+    max-width: 1100px;
+    background: linear-gradient(120deg,#10101a,#1b1717);
+    border: 1px solid #292934;
+    border-radius: 25px;
+    padding: 40px;
+}
+
+.cricket-icon {
+    font-size: 55px;
+}
+
+.badge {
+    display: inline-block;
+    margin: 20px 0;
+    padding: 12px 20px;
+    border: 1px solid #8b641c;
+    border-radius: 8px;
+    color: #ffb21c;
+    letter-spacing: 3px;
+}
+
+.live {
+    display: block;
+    width: fit-content;
+    padding: 10px 20px;
+    border-radius: 7px;
+    color: #40d69a;
+    background: #10251f;
+    margin-bottom: 25px;
+}
+
+.arena-card h2 {
+    font-size: 32px;
+    margin-bottom: 45px;
+}
+
+.details {
+    display: flex;
+    gap: 70px;
+    border-top: 1px solid #292934;
+    padding-top: 30px;
+    margin-bottom: 35px;
+}
+
+.detail strong {
+    display: block;
+    color: #ffb21c;
+    font-size: 30px;
+}
+
+.detail span {
+    color: #999;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.join-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid #333340;
+    padding: 17px 60px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ROOM */
+.room-page {
+    display: none;
+    min-height: 100vh;
+    padding: 30px;
+    background: #06060b;
+    text-align: center;
+}
+
+.room-box {
+    max-width: 700px;
+    margin: 70px auto;
+    background: #111119;
+    padding: 45px;
+    border-radius: 20px;
+    border: 1px solid #292938;
+}
+
+.room-code {
+    font-size: 45px;
+    color: #ffae19;
+    letter-spacing: 8px;
+    margin: 25px;
+}
+
+.players {
+    margin: 30px 0;
+    color: #aaa;
+    font-size: 18px;
+}
+
+@media(max-width:700px) {
+    .title {
+        font-size: 35px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .details {
+        gap: 20px;
+        justify-content: space-between;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .welcome h1 {
+        font-size: 32px;
+    }
+
+    .select-title {
+        font-size: 30px;
+    }
+
+    .arena-card {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING -->
+<div class="landing" id="landing">
+    <div class="title">IPL AUCTION</div>
+    <button class="sign-btn" onclick="showLogin()">SIGN IN</button>
+</div>
+
+<!-- LOGIN -->
+<div class="login-page" id="loginPage">
+    <div class="login-box">
+
+        <div class="logo">IPL AUCTION</div>
+
+        <input id="username"
+               type="text"
+               placeholder="Team Username">
+
+        <input id="password"
+               type="password"
+               placeholder="Password">
+
+        <div class="error" id="error">
+            Invalid username or password
+        </div>
+
+        <button class="main-btn"
+                style="width:100%;"
+                onclick="login()">
+            SIGN IN
+        </button>
+
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+
+    <div class="topbar">
+        <div class="brand">AUCTION ARENA</div>
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="welcome">
+        <small>GOOD AFTERNOON</small>
+
+        <h1>
+            WELCOME BACK,
+            <span class="team" id="teamName"></span>
+        </h1>
+
+        <p style="color:#777;margin-top:10px;">
+            Team <b id="teamName2"></b> is ready. Choose an arena below.
+        </p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <strong>0</strong>
+            <span>AUCTIONS PLAYED</span>
+        </div>
+
+        <div class="stat">
+            <strong>0</strong>
+            <span>FINISHED ROOMS</span>
+        </div>
+
+        <div class="stat">
+            <strong>0</strong>
+            <span>ACTIVE ROOMS</span>
+        </div>
+
+        <div class="stat">
+            <strong>0</strong>
+            <span>PLAYERS BOUGHT</span>
+        </div>
+
+    </div>
+
+    <div class="section-title">
+        PICK YOUR ARENA
+    </div>
+
+    <div class="select-title">
+        SELECT A SPORT
+    </div>
+
+    <div class="arena-card">
+
+        <div class="cricket-icon">🏏</div>
+
+        <div class="badge">
+            IPL CRICKET
+        </div>
+
+        <div class="live">
+            LIVE NOW
+        </div>
+
+        <h2>INDIAN PREMIER LEAGUE</h2>
+
+        <div class="details">
+
+            <div class="detail">
+                <strong>350</strong>
+                <span>PLAYERS</span>
+            </div>
+
+            <div class="detail">
+                <strong>₹120Cr</strong>
+                <span>PURSE</span>
+            </div>
+
+            <div class="detail">
+                <strong>8</strong>
+                <span>OVERSEAS</span>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button class="main-btn"
+                    onclick="createRoom()">
+                CREATE ROOM
+            </button>
+
+            <button class="join-btn"
+                    onclick="joinRoom()">
+                JOIN ROOM
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- ROOM -->
+<div class="room-page" id="roomPage">
+
+    <div class="brand">IPL AUCTION ROOM</div>
+
+    <div class="room-box">
+
+        <h2>ROOM CREATED</h2>
+
+        <p style="color:#888;margin-top:15px;">
+            Share this code with your friends
+        </p>
+
+        <div class="room-code" id="roomCode">
+            ------
+        </div>
+
+        <button class="main-btn"
+                onclick="copyCode()">
+            COPY CODE
+        </button>
+
+        <div class="players">
+            👤 <span id="roomTeam"></span>
+            <br><br>
+            Waiting for other teams...
+        </div>
+
+        <button class="main-btn"
+                onclick="alert('Multiplayer backend will be connected in the next step!')">
+            START AUCTION
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const teams = [
+    "SRH",
+    "CSK",
+    "LSG",
+    "DC",
+    "PBKS",
+    "MI",
+    "RCB",
+    "GT",
+    "RR",
+    "KKR"
+];
+
+/*
+    PROTOTYPE LOGIN
+
+    Password is intentionally hard-coded only for
+    this first frontend prototype.
+
+    DO NOT use this method for a public production game.
+*/
+
+const PASSWORD = "MG";
+
+function showLogin() {
+
+    document.getElementById("landing").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+
+}
+
+function login() {
+
+    const username =
+        document.getElementById("username")
+        .value.trim().toUpperCase();
+
+    const password =
+        document.getElementById("password").value;
+
+    if (teams.includes(username) && password === PASSWORD) {
+
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+        document.getElementById("teamName").textContent = username;
+        document.getElementById("teamName2").textContent = username;
+
+        localStorage.setItem("team", username);
+
+    } else {
+
+        document.getElementById("error").style.display = "block";
+
+    }
+
+}
+
+function logout() {
+
+    localStorage.removeItem("team");
+
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("landing").style.display = "flex";
+
+}
+
+function createRoom() {
+
+    const code =
+        Math.random().toString(36)
+        .substring(2,8)
+        .toUpperCase();
+
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("roomPage").style.display = "block";
+
+    document.getElementById("roomCode").textContent = code;
+
+    document.getElementById("roomTeam").textContent =
+        localStorage.getItem("team");
+
+    localStorage.setItem("roomCode", code);
+
+}
+
+function copyCode() {
+
+    const code =
+        document.getElementById("roomCode").textContent;
+
+    navigator.clipboard.writeText(code);
+
+    alert("Room code copied!");
+
+}
+
+function joinRoom() {
+
+    const code = prompt("Enter Room Code:");
+
+    if (!code) return;
+
+    alert(
+        "Joining room " +
+        code.toUpperCase() +
+        "...\n\nMultiplayer connection will be added next."
+    );
+
+}
+
+</script>
+
+</body>
+</html>
